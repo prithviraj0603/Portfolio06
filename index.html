@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRITHVI — Web Developer &amp; Creative Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#0B0B0D",
+            ice: "#DDE3E8",
+            "ice-dim": "#C5CDD5",
+            ink: "#0B0B0D",
+            "ink-muted": "#4B525A",
+            accent: "#E10600",
+            "accent-hover": "#B80500",
+          },
+          fontFamily: {
+            display: ["Manrope", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B0B0D;
+      color: #DDE3E8;
+      overscroll-behavior: none;
+    }
+
+    /* Full-page subtle frosted glass canvas over Obsidian Black */
+    .glass-canvas {
+      background: linear-gradient(
+        135deg,
+        rgba(11, 11, 13, 0.22) 0%,
+        rgba(22, 26, 32, 0.16) 50%,
+        rgba(11, 11, 13, 0.28) 100%
+      );
+      backdrop-filter: blur(5px) saturate(125%);
+      -webkit-backdrop-filter: blur(5px) saturate(125%);
+    }
+
+    /* Subtle text legibility guard over bright background highlights */
+    .glass-canvas h1,
+    .glass-canvas h2,
+    .glass-canvas h3,
+    .glass-canvas p {
+      text-shadow: 0 2px 14px rgba(11, 11, 13, 0.85);
+    }
+
+    /* Smooth continuous floating drift for background character */
+    @keyframes bgCharacterDrift {
+      0%   { transform: translate3d(-14px, -6px, 0) scale(1); }
+      33%  { transform: translate3d(16px, 10px, 0) scale(1.03); }
+      66%  { transform: translate3d(-8px, 14px, 0) scale(1.01); }
+      100% { transform: translate3d(-14px, -6px, 0) scale(1); }
+    }
+    .animate-bg-character {
+      animation: bgCharacterDrift 16s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes bgCharacterDriftRight {
+      0%   { transform: translate3d(14px, 8px, 0) scale(1); }
+      33%  { transform: translate3d(-16px, -10px, 0) scale(1.03); }
+      66%  { transform: translate3d(10px, -14px, 0) scale(1.01); }
+      100% { transform: translate3d(14px, 8px, 0) scale(1); }
+    }
+    .animate-bg-character-right {
+      animation: bgCharacterDriftRight 18s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .bg-character-vignette {
+      -webkit-mask-image: radial-gradient(ellipse 48% 78% at 50% 48%, #000 38%, transparent 96%);
+      mask-image: radial-gradient(ellipse 48% 78% at 50% 48%, #000 38%, transparent 96%);
+    }
+
+    /* Outlined text layer that sits IN FRONT of the cutout portrait */
+    .hero-text-stroke {
+      color: transparent;
+      -webkit-text-stroke: 1.25px rgba(221, 227, 232, 0.78);
+    }
+
+    @media (min-width: 768px) {
+      .hero-text-stroke {
+        -webkit-text-stroke: 1.75px rgba(221, 227, 232, 0.85);
+      }
+    }
+
+    /* Slow continuous rotation for the scroll-down badge */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 14s linear infinite;
+    }
+
+    /* Smooth scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-body antialiased selection:bg-accent selection:text-white bg-obsidian min-h-screen relative overflow-x-hidden">
+
+  <!-- Fixed Obsidian Black Stage with Dual Moving Futuristic Characters (Left & Right) behind frosted glass -->
+  <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-obsidian flex items-end justify-center md:justify-between md:px-[3%] pt-16 md:pt-20">
+    <!-- Left Character -->
+    <div id="bg-character-parallax" class="w-full md:w-auto h-full flex items-center justify-center transition-transform duration-300 ease-out">
+      <img
+        src="./assets/bg-character.jpg"
+        alt=""
+        class="animate-bg-character bg-character-vignette h-full w-auto max-w-full object-contain object-top opacity-100 brightness-110 contrast-110"
+      />
+    </div>
+    <!-- Right Character (Desktop) -->
+    <div id="bg-character-parallax-right" class="hidden md:flex w-auto h-full items-center justify-center transition-transform duration-300 ease-out">
+      <img
+        src="./assets/bg-character-right.jpg"
+        alt=""
+        class="animate-bg-character-right bg-character-vignette h-full w-auto max-w-full object-contain object-top opacity-100 brightness-110 contrast-110"
+      />
+    </div>
+  </div>
+
+  <!-- FULL-PAGE FROSTED ICE GREY GLASS CANVAS (Edge-to-Edge) -->
+  <div class="glass-canvas relative z-10 w-full min-h-screen">
+
+    <!-- ================================================================= -->
+    <!-- HEADER (Integrated full-width frosted bar)                        -->
+    <!-- ================================================================= -->
+    <header class="sticky top-0 z-50 border-b border-ice/15" style="background: rgba(18, 20, 24, 0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+      <div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between">
+          <!-- Brand -->
+          <a href="#hero" class="flex items-center gap-2.5 group">
+            <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-white transition-transform duration-300 group-hover:rotate-45">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round">
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <line x1="4.2" y1="7.5" x2="19.8" y2="16.5" />
+                <line x1="19.8" y1="7.5" x2="4.2" y2="16.5" />
+              </svg>
+            </span>
+            <span class="font-display font-extrabold text-xl tracking-tight text-ice">Prithvi.</span>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-widest text-ice/75">
+            <a href="#hero" class="hover:text-accent transition-colors text-accent">Home</a>
+            <a href="#about" class="hover:text-accent transition-colors text-ice/80">About</a>
+            <a href="#services" class="hover:text-accent transition-colors text-ice/80">Services</a>
+            <a href="#skills" class="hover:text-accent transition-colors text-ice/80">Toolkit</a>
+            <a href="#work" class="hover:text-accent transition-colors text-ice/80">Projects</a>
+            <a href="#contact" class="hover:text-accent transition-colors text-ice/80">Contact</a>
+          </nav>
+
+          <!-- CTA + Mobile Menu Toggle -->
+          <div class="flex items-center gap-3">
+            <a href="#contact" onclick="if(!this.getAttribute('data-cv-ready')){event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'});}" class="hidden sm:inline-flex items-center gap-2 bg-ice text-obsidian px-5 py-2.5 rounded-md text-xs font-display font-bold uppercase tracking-wider hover:bg-accent hover:text-white transition-colors">
+              Download CV
+            </a>
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 text-ice hover:text-accent transition-colors">
+              <span class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Nav Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-ice/15 px-5 py-4 space-y-3 text-sm font-semibold uppercase tracking-wider text-ice" style="background: rgba(15, 17, 21, 0.92);">
+          <a href="#hero" class="block py-1.5 hover:text-accent">Home</a>
+          <a href="#about" class="block py-1.5 hover:text-accent">About</a>
+          <a href="#services" class="block py-1.5 hover:text-accent">Services</a>
+          <a href="#skills" class="block py-1.5 hover:text-accent">Toolkit</a>
+          <a href="#work" class="block py-1.5 hover:text-accent">Projects</a>
+          <a href="#contact" class="block py-1.5 text-accent">Let's Talk</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- ================================================================= -->
+        <!-- 1. HERO SECTION                                                   -->
+        <!-- ================================================================= -->
+        <section id="hero" class="relative border-b border-ice/15 pt-6 sm:pt-10 md:pt-12 pb-0 overflow-visible">
+          <div class="max-w-7xl mx-auto px-5 md:px-10 relative flex flex-col items-center justify-end min-h-[420px] sm:min-h-[540px] md:min-h-[680px]">
+
+            <!-- Geometric Accent Asterisk Behind Portrait -->
+            <div class="absolute left-[10%] sm:left-[20%] md:left-[24%] bottom-[16%] md:bottom-[20%] z-0 pointer-events-none select-none">
+              <svg class="w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 text-accent" viewBox="0 0 200 200" fill="currentColor">
+                <rect x="82" y="10" width="36" height="180" rx="2" />
+                <rect x="82" y="10" width="36" height="180" rx="2" transform="rotate(60 100 100)" />
+                <rect x="82" y="10" width="36" height="180" rx="2" transform="rotate(120 100 100)" />
+              </svg>
+            </div>
+
+            <!-- LAYER 1 (BEHIND PORTRAIT): Solid Ice Grey Typography -->
+            <div class="absolute inset-x-0 bottom-[24%] sm:bottom-[24%] md:bottom-[24%] z-10 flex flex-col items-center justify-center text-center pointer-events-none select-none px-2">
+              <h1 class="font-display font-extrabold uppercase text-ice leading-[0.92] tracking-[-0.02em] text-[13vw] sm:text-[11.5vw] md:text-[112px] lg:text-[138px] xl:text-[156px]">
+                <span class="block">I'M A WEB</span>
+                <span class="block">DEVELOPER</span>
+              </h1>
+            </div>
+
+            <!-- LAYER 2 (MIDDLE): Larger Cutout Portrait (HD Studio) -->
+            <div class="relative z-20 w-[330px] sm:w-[410px] md:w-[500px] lg:w-[560px] flex justify-center items-end mt-6 md:mt-8">
+              <img
+                src="./assets/prithvi-hd.png"
+                alt="Prithvi Singh Rajpurohit"
+                class="w-full h-auto max-h-[580px] md:max-h-[640px] object-contain grayscale contrast-125 brightness-95"
+              />
+            </div>
+
+            <!-- LAYER 3 (OVER SUIT ONLY): Outlined "DEVELOPER" -->
+            <div aria-hidden="true" class="absolute inset-x-0 bottom-[24%] sm:bottom-[24%] md:bottom-[24%] z-30 flex flex-col items-center justify-center text-center pointer-events-none select-none px-2">
+              <div class="font-display font-extrabold uppercase leading-[0.92] tracking-[-0.02em] text-[13vw] sm:text-[11.5vw] md:text-[112px] lg:text-[138px] xl:text-[156px]">
+                <span class="block opacity-0">I'M A WEB</span>
+                <span class="block hero-text-stroke">DEVELOPER</span>
+              </div>
+            </div>
+
+            <!-- SCROLL DOWN CIRCULAR BADGE -->
+            <a href="#about" aria-label="Scroll to About section" class="absolute -bottom-12 left-1/2 -translate-x-1/2 z-40 w-24 h-24 rounded-full bg-obsidian border border-ice/25 flex items-center justify-center group hover:scale-105 transition-transform">
+              <svg class="w-20 h-20 animate-spin-slow text-ice" viewBox="0 0 100 100">
+                <defs>
+                  <path id="scrollCirclePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                </defs>
+                <text fill="currentColor" font-size="8.6" font-weight="700" letter-spacing="2.4">
+                  <textPath href="#scrollCirclePath">SCROLL DOWN • SCROLL DOWN • </textPath>
+                </text>
+              </svg>
+              <span class="absolute w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white group-hover:bg-accent-hover transition-colors">
+                <span class="material-symbols-outlined text-[18px]">south</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. ABOUT SECTION                                                  -->
+        <!-- ================================================================= -->
+        <section id="about" class="text-ice pt-28 pb-20 md:pt-32 md:pb-28 relative overflow-hidden border-b border-ice/15">
+          <div class="max-w-7xl mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-2">HELLO</span>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-ice">
+              I'M PRITHVI
+            </h2>
+          </div>
+
+          <p class="text-ice/80 text-base md:text-lg leading-relaxed max-w-xl">
+            I'm a B.Tech Computer Science student and web developer passionate about creating modern websites, meaningful digital experiences, and practical digital solutions. I enjoy transforming ideas into functional websites with a strong focus on design, responsiveness, and user experience.
+          </p>
+
+          <!-- Clean Checkmark Highlights -->
+          <div class="space-y-4 pt-2">
+            <div class="flex items-center gap-4">
+              <span class="w-7 h-7 rounded-full bg-ice text-obsidian flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+              </span>
+              <div class="flex items-baseline gap-3">
+                <span class="font-display font-extrabold text-2xl text-ice">5+</span>
+                <span class="text-sm text-ice/75">Live &amp; Featured Web Projects</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <span class="w-7 h-7 rounded-full bg-ice text-obsidian flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+              </span>
+              <div class="flex items-baseline gap-3">
+                <span class="font-display font-extrabold text-2xl text-ice">B.Tech</span>
+                <span class="text-sm text-ice/75">Computer Science &amp; Engineering Undergrad</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <span class="w-7 h-7 rounded-full bg-ice text-obsidian flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+              </span>
+              <div class="flex items-baseline gap-3">
+                <span class="font-display font-extrabold text-2xl text-ice">100%</span>
+                <span class="text-sm text-ice/75">Responsive, Clean &amp; Performance-Focused Code</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap gap-4">
+            <a href="#work" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-6 py-3 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+              View My Work
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 border border-ice/25 hover:border-accent hover:text-accent text-ice px-6 py-3 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual with Geometric Grid & Accent Doodles -->
+        <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+          <!-- Subtle Checkerboard Grid Accent -->
+          <div class="hidden sm:grid grid-cols-4 gap-2 absolute top-4 right-0 w-44 h-44 opacity-10 pointer-events-none">
+            <div class="bg-ice"></div><div></div><div class="bg-ice"></div><div></div>
+            <div></div><div class="bg-ice"></div><div></div><div class="bg-ice"></div>
+            <div class="bg-ice"></div><div></div><div class="bg-ice"></div><div></div>
+          </div>
+
+          <!-- Accent Sparkle SVG -->
+          <svg class="absolute top-2 left-12 md:left-24 w-10 h-10 text-accent pointer-events-none" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="24" y1="6" x2="24" y2="16" />
+            <line x1="12" y1="12" x2="18" y2="19" />
+            <line x1="36" y1="12" x2="30" y2="19" />
+          </svg>
+
+          <!-- Portrait Frame -->
+          <div class="reveal relative w-full max-w-[390px] aspect-[4/5] rounded-md overflow-hidden border border-ice/15">
+            <img
+              src="./assets/about-portrait.jpg"
+              alt="Prithvi Neon Visor Portrait"
+              class="w-full h-full object-cover object-center relative z-10 transition-transform duration-700 hover:scale-105"
+            />
+            <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent z-20 pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. SERVICES SECTION                                               -->
+        <!-- ================================================================= -->
+        <section id="services" class="border-b border-ice/15 py-20 md:py-28">
+          <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-2">[ 02 / CAPABILITIES ]</span>
+                <h2 class="font-display font-extrabold text-4xl md:text-5xl text-ice uppercase tracking-tight">What I Do.</h2>
+              </div>
+              <p class="text-ice/75 max-w-md text-sm md:text-base">
+                Structured digital execution focused on speed, functional clarity, and modern visual identity.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Card 1 (Highlighted) -->
+              <div class="bg-obsidian/70 border border-ice/15 border-t-4 border-t-accent text-ice p-8 rounded-md flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                      <span class="font-display font-extrabold text-3xl text-ice/30">01</span>
+                      <span class="material-symbols-outlined text-accent text-2xl">code</span>
+                    </div>
+                    <span class="px-2.5 py-1 bg-accent text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">Core Focus</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl uppercase mb-3 text-ice">Website Development</h3>
+                  <p class="text-ice/75 text-sm leading-relaxed mb-6">
+                    Business websites, personal portfolios, landing pages, responsive websites, and website redesigns.
+                  </p>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-ice/50 border-t border-ice/15 pt-4">
+                  Comprehensive Web Solutions
+                </span>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="bg-ice/[0.04] border border-ice/12 p-8 rounded-md flex flex-col justify-between hover:border-accent/50 hover:-translate-y-1 transition-all">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                      <span class="font-display font-extrabold text-3xl text-ice/25">02</span>
+                      <span class="material-symbols-outlined text-ice/80 text-2xl">palette</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-ice/55">UI Architecture</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl uppercase text-ice mb-3">UI Design &amp; Development</h3>
+                  <p class="text-ice/75 text-sm leading-relaxed mb-6">
+                    Modern layouts, frontend implementation, responsive interfaces, and interactive elements.
+                  </p>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-ice/50 border-t border-ice/10 pt-4">
+                  Sleek Interfaces &amp; Prototypes
+                </span>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="bg-ice/[0.04] border border-ice/12 p-8 rounded-md flex flex-col justify-between hover:border-accent/50 hover:-translate-y-1 transition-all">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                      <span class="font-display font-extrabold text-3xl text-ice/25">03</span>
+                      <span class="material-symbols-outlined text-ice/80 text-2xl">smart_toy</span>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-ice/55">Intelligence</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl uppercase text-ice mb-3">AI-Powered Solutions</h3>
+                  <p class="text-ice/75 text-sm leading-relaxed mb-6">
+                    AI-powered web applications, chatbot integration, and intelligent digital experiences.
+                  </p>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-ice/50 border-t border-ice/10 pt-4">
+                  Smart Workflows &amp; Agents
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. TOOLKIT / SKILLS SECTION                                       -->
+        <!-- ================================================================= -->
+        <section id="skills" class="border-b border-ice/15 text-ice py-20 md:py-24">
+          <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-ice/15 pb-6 mb-12 gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-2">[ 03 / TECHNICAL STACK ]</span>
+                <h2 class="font-display font-extrabold text-4xl md:text-5xl uppercase tracking-tight text-ice">My Toolkit.</h2>
+              </div>
+              <span class="text-xs uppercase tracking-widest text-ice/55 font-semibold">Pure Capability • Production Ready</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div class="bg-ice/[0.04] border border-ice/12 p-6 rounded-md hover:border-accent transition-colors">
+                <span class="text-[11px] font-bold text-accent block mb-2">[ 01 ]</span>
+                <div class="font-display font-bold text-lg uppercase text-ice">HTML5</div>
+                <div class="text-xs text-ice/60 mt-1">Semantic Markup</div>
+              </div>
+              <div class="bg-ice/[0.04] border border-ice/12 p-6 rounded-md hover:border-accent transition-colors">
+                <span class="text-[11px] font-bold text-accent block mb-2">[ 02 ]</span>
+                <div class="font-display font-bold text-lg uppercase text-ice">CSS3 &amp; Tailwind</div>
+                <div class="text-xs text-ice/60 mt-1">Modern Architecture</div>
+              </div>
+              <div class="bg-ice/[0.04] border border-ice/12 p-6 rounded-md hover:border-accent transition-colors">
+                <span class="text-[11px] font-bold text-accent block mb-2">[ 03 ]</span>
+                <div class="font-display font-bold text-lg uppercase text-ice">JavaScript</div>
+                <div class="text-xs text-ice/60 mt-1">ES6+ Engine</div>
+              </div>
+              <div class="bg-ice/[0.04] border border-ice/12 p-6 rounded-md hover:border-accent transition-colors">
+                <span class="text-[11px] font-bold text-accent block mb-2">[ 04 ]</span>
+                <div class="font-display font-bold text-lg uppercase text-ice">Responsive Design</div>
+                <div class="text-xs text-ice/60 mt-1">Mobile First</div>
+              </div>
+              <div class="bg-ice/[0.04] border border-ice/12 p-6 rounded-md hover:border-accent transition-colors">
+                <span class="text-[11px] font-bold text-accent block mb-2">[ 05 ]</span>
+                <div class="font-display font-bold text-lg uppercase text-ice">UI Implementation</div>
+                <div class="text-xs text-ice/60 mt-1">Precision Spec</div>
+              </div>
+              <div class="bg-ice/[0.04] border border-ice/12 p-6 rounded-md hover:border-accent transition-colors">
+                <span class="text-[11px] font-bold text-accent block mb-2">[ 06 ]</span>
+                <div class="font-display font-bold text-lg uppercase text-ice">Git, GitHub &amp; Deploy</div>
+                <div class="text-xs text-ice/60 mt-1">Render / Vercel</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. FEATURED PROJECTS                                              -->
+        <!-- ================================================================= -->
+        <section id="work" class="border-b border-ice/15 py-20 md:py-28">
+          <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="text-center mb-14">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-2">[ 04 / SELECTED WORK ]</span>
+              <h2 class="font-display font-extrabold text-4xl md:text-5xl text-ice tracking-tight">Featured Projects</h2>
+            </div>
+
+            <div class="space-y-10">
+              <!-- Project 1: DEALORA -->
+              <article class="bg-ice/[0.04] rounded-md border border-ice/12 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-accent/45 transition-all">
+                <div class="lg:col-span-7 bg-obsidian rounded-sm p-2.5 border border-ice/15">
+                  <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-ice/15">
+                    <div class="flex gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                    </div>
+                    <span class="text-[10px] font-medium text-ice/60 truncate">dealora-75op.onrender.com</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-accent">Live Demo</span>
+                  </div>
+                  <div class="overflow-hidden rounded-xs bg-black">
+                    <video
+                      src="./assets/demo-dealora.mp4"
+                      poster="./assets/project-dealora.jpg"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      class="w-full aspect-video object-cover"
+                    ></video>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                  <span class="inline-block px-3 py-1 border border-ice/15 bg-ice/10 text-accent text-xs font-bold rounded-sm">Web Development</span>
+                  <h3 class="font-display font-extrabold text-3xl text-ice">DEALORA</h3>
+                  <p class="text-ice/75 text-sm md:text-base leading-relaxed">
+                    A product discovery platform helping users explore products, discover deals, and find useful recommendations.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">HTML</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">CSS</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">JavaScript</span>
+                  </div>
+                  <div class="pt-3">
+                    <a href="https://dealora-75op.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      View Project
+                      <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 2: MATH AI -->
+              <article class="bg-ice/[0.04] rounded-md border border-ice/12 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-accent/45 transition-all">
+                <div class="lg:col-span-7 bg-obsidian rounded-sm p-2.5 border border-ice/15 lg:order-2">
+                  <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-ice/15">
+                    <div class="flex gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                    </div>
+                    <span class="text-[10px] font-medium text-ice/60 truncate">mathai-s6wb.onrender.com</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-accent">Live Demo</span>
+                  </div>
+                  <div class="overflow-hidden rounded-xs bg-black">
+                    <video
+                      src="./assets/demo-mathai.mp4"
+                      poster="./assets/project-mathai.jpg"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      class="w-full aspect-video object-cover"
+                    ></video>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-4 lg:order-1">
+                  <span class="inline-block px-3 py-1 border border-ice/15 bg-ice/10 text-accent text-xs font-bold rounded-sm">AI-Powered Web App</span>
+                  <h3 class="font-display font-extrabold text-3xl text-ice">MATH AI</h3>
+                  <p class="text-ice/75 text-sm md:text-base leading-relaxed">
+                    An AI-powered mathematics platform designed to make mathematical problem-solving and learning more accessible.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">Web Development</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">AI Integration</span>
+                  </div>
+                  <div class="pt-3">
+                    <a href="https://mathai-s6wb.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      View Project
+                      <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 3: SHAGUN BEAUTY (Video Demo) -->
+              <article class="bg-ice/[0.04] rounded-md border border-ice/12 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-accent/45 transition-all">
+                <div class="lg:col-span-7 bg-obsidian rounded-sm p-2.5 border border-ice/15">
+                  <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-ice/15">
+                    <div class="flex gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                    </div>
+                    <span class="text-[10px] font-medium text-ice/60 truncate">shagun-beauty-1.onrender.com</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-accent">Live Demo</span>
+                  </div>
+                  <div class="overflow-hidden rounded-xs bg-black">
+                    <video
+                      src="./assets/demo-shagun-beauty.mp4"
+                      poster="./assets/project-shagun.jpg"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      class="w-full aspect-video object-cover"
+                    ></video>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                  <span class="inline-block px-3 py-1 border border-ice/15 bg-ice/10 text-accent text-xs font-bold rounded-sm">Business Website</span>
+                  <h3 class="font-display font-extrabold text-3xl text-ice">SHAGUN BEAUTY</h3>
+                  <p class="text-ice/75 text-sm md:text-base leading-relaxed">
+                    A luxury bridal studio and beauty parlour website featuring interactive service filtering, video reels, client testimonials, and appointment booking.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">HTML</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">CSS</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">JavaScript</span>
+                  </div>
+                  <div class="pt-3">
+                    <a href="https://shagun-beauty-1.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      View Project
+                      <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 4: URBAN HARVEST (Video Demo) -->
+              <article class="bg-ice/[0.04] rounded-md border border-ice/12 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-accent/45 transition-all">
+                <div class="lg:col-span-7 bg-obsidian rounded-sm p-2.5 border border-ice/15 lg:order-2">
+                  <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-ice/15">
+                    <div class="flex gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                    </div>
+                    <span class="text-[10px] font-medium text-ice/60 truncate">urban-harvest.demo</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-accent">Live Demo</span>
+                  </div>
+                  <div class="overflow-hidden rounded-xs bg-black">
+                    <video
+                      src="./assets/demo-urban-harvest.mp4"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      class="w-full aspect-video object-cover"
+                    ></video>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-4 lg:order-1">
+                  <span class="inline-block px-3 py-1 border border-ice/15 bg-ice/10 text-accent text-xs font-bold rounded-sm">Hospitality &amp; Dining Website</span>
+                  <h3 class="font-display font-extrabold text-3xl text-ice">URBAN HARVEST</h3>
+                  <p class="text-ice/75 text-sm md:text-base leading-relaxed">
+                    A fine-dining &amp; nocturnal cocktail sanctuary website featuring curated tasting menus, visual gallery showcases, and an interactive table reservation system.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">UI Design</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">Responsive</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">Interactive</span>
+                  </div>
+                  <div class="pt-3">
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-ice/15 hover:bg-accent text-ice hover:text-white border border-ice/20 hover:border-accent px-5 py-2.5 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      Request Similar Build
+                      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 5: AURELIA (Video Demo) -->
+              <article class="bg-ice/[0.04] rounded-md border border-ice/12 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-accent/45 transition-all">
+                <div class="lg:col-span-7 bg-obsidian rounded-sm p-2.5 border border-ice/15">
+                  <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-ice/15">
+                    <div class="flex gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-ice/25"></span>
+                    </div>
+                    <span class="text-[10px] font-medium text-ice/60 truncate">aurelia.london</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-accent">Live Demo</span>
+                  </div>
+                  <div class="overflow-hidden rounded-xs bg-black">
+                    <video
+                      src="./assets/demo-aurelia.mp4"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      class="w-full aspect-video object-cover"
+                    ></video>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                  <span class="inline-block px-3 py-1 border border-ice/15 bg-ice/10 text-accent text-xs font-bold rounded-sm">Luxury Editorial Restaurant</span>
+                  <h3 class="font-display font-extrabold text-3xl text-ice">AURELIA</h3>
+                  <p class="text-ice/75 text-sm md:text-base leading-relaxed">
+                    An editorial Mayfair fine-dining website ("Nocturnal Alchemy &amp; Fired Gastronomy") featuring interactive course tabs, chef storytelling, private Ember Room booking, and table reservations.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">Editorial UI</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">HTML / CSS / JS</span>
+                    <span class="px-2.5 py-1 border border-ice/20 text-ice/85 text-[11px] font-semibold uppercase rounded-sm">Reservations</span>
+                  </div>
+                  <div class="pt-3">
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-ice/15 hover:bg-accent text-ice hover:text-white border border-ice/20 hover:border-accent px-5 py-2.5 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      Request Similar Build
+                      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. WHY CHOOSE ME                                                  -->
+        <!-- ================================================================= -->
+        <section id="why-me" class="border-b border-ice/15 text-ice py-20 md:py-28">
+          <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-ice/15 pb-8 mb-12 gap-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-2">[ 05 / VALUE PILLARS ]</span>
+                <h2 class="font-display font-extrabold text-4xl md:text-5xl uppercase tracking-tight text-ice">
+                  Why Choose Me<span class="text-accent">?</span>
+                </h2>
+              </div>
+              <p class="text-ice/75 max-w-md text-sm md:text-base">
+                A disciplined commitment to clean architectures, prompt delivery, and thoughtful craftsmanship from first commit to production deployment.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="border-t-2 border-ice/20 hover:border-accent transition-colors pt-6 flex flex-col justify-between min-h-[200px]">
+                <div>
+                  <span class="font-display font-extrabold text-3xl text-accent block mb-3">01</span>
+                  <h3 class="font-display font-bold text-lg uppercase text-ice mb-2">Modern Design</h3>
+                  <p class="text-ice/70 text-sm leading-relaxed">
+                    High visual impact with purposeful whitespace, bold typographic scales, and uncluttered UI systems.
+                  </p>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-ice/45 mt-6 block">[ Aesthetic Integrity ]</span>
+              </div>
+
+              <div class="border-t-2 border-ice/20 hover:border-accent transition-colors pt-6 flex flex-col justify-between min-h-[200px]">
+                <div>
+                  <span class="font-display font-extrabold text-3xl text-accent block mb-3">02</span>
+                  <h3 class="font-display font-bold text-lg uppercase text-ice mb-2">Responsive Development</h3>
+                  <p class="text-ice/70 text-sm leading-relaxed">
+                    Every layout adapts dynamically across mobile handhelds, standard laptops, and desktop displays.
+                  </p>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-ice/45 mt-6 block">[ Device Agnostic ]</span>
+              </div>
+
+              <div class="border-t-2 border-ice/20 hover:border-accent transition-colors pt-6 flex flex-col justify-between min-h-[200px]">
+                <div>
+                  <span class="font-display font-extrabold text-3xl text-accent block mb-3">03</span>
+                  <h3 class="font-display font-bold text-lg uppercase text-ice mb-2">Creative Problem Solving</h3>
+                  <p class="text-ice/70 text-sm leading-relaxed">
+                    Balancing computer science principles with intuitive usability to solve complex digital roadblocks.
+                  </p>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-ice/45 mt-6 block">[ Pragmatic Logic ]</span>
+              </div>
+
+              <div class="border-t-2 border-ice/20 hover:border-accent transition-colors pt-6 flex flex-col justify-between min-h-[200px]">
+                <div>
+                  <span class="font-display font-extrabold text-3xl text-accent block mb-3">04</span>
+                  <h3 class="font-display font-bold text-lg uppercase text-ice mb-2">Continuous Improvement</h3>
+                  <p class="text-ice/70 text-sm leading-relaxed">
+                    Continuous learning loops adapting modern frontend frameworks and experimental AI workflows.
+                  </p>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-ice/45 mt-6 block">[ Relentless Craft ]</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. CONTACT SECTION                                                -->
+        <!-- ================================================================= -->
+        <section id="contact" class="text-ice py-20 md:py-28">
+          <div class="max-w-7xl mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 space-y-6">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block">[ 06 / CONTACT ]</span>
+              <h2 class="font-display font-extrabold text-4xl md:text-5xl uppercase tracking-tight text-ice">
+                Have a Project in Mind?
+              </h2>
+              <p class="text-ice/75 text-base leading-relaxed">
+                Have an idea for a website or digital product? Let's discuss how we can bring it to life.
+              </p>
+
+              <div class="space-y-3 pt-4">
+                <a href="mailto:pr9210802@gmail.com" class="flex items-center justify-between p-3.5 border border-ice/15 bg-ice/[0.04] text-ice rounded-md hover:border-accent hover:text-accent transition-colors">
+                  <span class="text-xs font-semibold tracking-wider"><span class="uppercase">Email:</span> pr9210802@gmail.com</span>
+                  <span class="material-symbols-outlined text-[18px]">mail</span>
+                </a>
+                <a href="tel:8905622946" class="flex items-center justify-between p-3.5 border border-ice/15 bg-ice/[0.04] text-ice rounded-md hover:border-accent hover:text-accent transition-colors">
+                  <span class="text-xs font-semibold tracking-wider"><span class="uppercase">Mobile:</span> 8905622946</span>
+                  <span class="material-symbols-outlined text-[18px]">call</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-obsidian/65 border border-ice/15 text-ice p-6 md:p-10 rounded-md">
+              <form id="contact-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-ice/75 mb-2">Your Name *</label>
+                    <input id="name" type="text" required placeholder="e.g. Rohan Sharma" class="w-full bg-transparent border-b border-ice/25 py-2.5 text-sm text-ice placeholder-ice/45 focus:outline-none focus:border-accent transition-colors" />
+                  </div>
+                  <div>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-ice/75 mb-2">Your Email *</label>
+                    <input id="email" type="email" required placeholder="rohan@company.com" class="w-full bg-transparent border-b border-ice/25 py-2.5 text-sm text-ice placeholder-ice/45 focus:outline-none focus:border-accent transition-colors" />
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-ice/75 mb-2.5">Project Type</span>
+                  <div class="flex flex-wrap gap-2" id="project-pills">
+                    <button type="button" onclick="this.classList.toggle('bg-accent'); this.classList.toggle('border-accent'); this.classList.toggle('text-white');" class="px-3.5 py-1.5 border border-ice/20 rounded-sm text-xs font-semibold uppercase tracking-wider text-ice/85 hover:border-ice transition-colors">Website Development</button>
+                    <button type="button" onclick="this.classList.toggle('bg-accent'); this.classList.toggle('border-accent'); this.classList.toggle('text-white');" class="px-3.5 py-1.5 border border-ice/20 rounded-sm text-xs font-semibold uppercase tracking-wider text-ice/85 hover:border-ice transition-colors">UI Design</button>
+                    <button type="button" onclick="this.classList.toggle('bg-accent'); this.classList.toggle('border-accent'); this.classList.toggle('text-white');" class="px-3.5 py-1.5 border border-ice/20 rounded-sm text-xs font-semibold uppercase tracking-wider text-ice/85 hover:border-ice transition-colors">AI Solution</button>
+                    <button type="button" onclick="this.classList.toggle('bg-accent'); this.classList.toggle('border-accent'); this.classList.toggle('text-white');" class="px-3.5 py-1.5 border border-ice/20 rounded-sm text-xs font-semibold uppercase tracking-wider text-ice/85 hover:border-ice transition-colors">Other</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-ice/75 mb-2">Project Brief *</label>
+                  <textarea id="message" rows="4" required placeholder="Tell me about your website idea, timeline, and goals..." class="w-full bg-transparent border-b border-ice/25 py-2.5 text-sm text-ice placeholder-ice/45 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="pt-2 space-y-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <button type="submit" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-6 py-3 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      Send by Email
+                      <span class="material-symbols-outlined text-[16px]">mail</span>
+                    </button>
+                    <button type="button" id="send-phone-btn" class="inline-flex items-center gap-2 bg-ice/10 hover:bg-accent text-ice hover:text-white border border-ice/25 hover:border-accent px-6 py-3 rounded-md font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                      Send by Phone
+                      <span class="material-symbols-outlined text-[16px]">chat</span>
+                    </button>
+                  </div>
+                  <span id="form-status" class="block text-xs text-accent font-semibold hidden">Opening your selected app to send the message!</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-ice/15 text-ice/60 py-14">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-8">
+          <div class="border-b border-ice/15 pb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-2">[ Initiate Collaboration ]</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-ice uppercase tracking-tight">
+              Let's Build Something Great<span class="text-accent">.</span>
+            </h2>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="font-display font-bold text-ice uppercase tracking-wider">Prithvi Singh Rajpurohit</div>
+            <div>© 2026 Prithvi Singh Rajpurohit. All rights reserved.</div>
+          </div>
+        </div>
+      </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+    const buildInquiry = () => {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const types = Array.from(document.querySelectorAll("#project-pills button.bg-accent"))
+        .map((btn) => btn.textContent.trim());
+      const typeLabel = types.length ? types.join(", ") : "General Inquiry";
+      const body = `Name: ${name}\nEmail: ${email}\nProject Type: ${typeLabel}\n\nBrief:\n${message}`;
+      return { name, typeLabel, body };
+    };
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const { name, typeLabel, body } = buildInquiry();
+      const subject = encodeURIComponent(`Portfolio Inquiry (${typeLabel}) — ${name}`);
+      const mailBody = encodeURIComponent(body);
+      window.location.href = `mailto:pr9210802@gmail.com?subject=${subject}&body=${mailBody}`;
+      formStatus.textContent = "Opening your email app to send to pr9210802@gmail.com";
+      formStatus.classList.remove("hidden");
+    });
+
+    document.getElementById("send-phone-btn").addEventListener("click", () => {
+      if (!contactForm.reportValidity()) return;
+      const { body } = buildInquiry();
+      const waText = encodeURIComponent(`Hi Prithvi,\n\n${body}`);
+      window.open(`https://wa.me/918905622946?text=${waText}`, "_blank", "noopener,noreferrer");
+      formStatus.textContent = "Opening WhatsApp to message 8905622946";
+      formStatus.classList.remove("hidden");
+    });
+
+    // Scroll-reveal observer for sections & cards
+    const revealTargets = document.querySelectorAll("section:not(#hero) h2, section:not(#hero) article, section:not(#hero) .grid > div, .reveal");
+    revealTargets.forEach((el) => el.classList.add("reveal"));
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    // Active navbar link highlighting on scroll
+    const navLinks = document.querySelectorAll("header nav a[href^='#']");
+    const sections = document.querySelectorAll("main section[id]");
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              const isMatch = link.getAttribute("href") === `#${id}`;
+              link.classList.toggle("text-accent", isMatch);
+              link.classList.toggle("text-ice/80", !isMatch);
+            });
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    sections.forEach((sec) => navObserver.observe(sec));
+
+    // Subtle scroll & mouse parallax on moving background characters
+    const bgParallax = document.getElementById("bg-character-parallax");
+    const bgParallaxRight = document.getElementById("bg-character-parallax-right");
+    if (bgParallax || bgParallaxRight) {
+      let mx = 0, my = 0, sy = 0;
+      const applyParallax = () => {
+        if (bgParallax) bgParallax.style.transform = `translate3d(${mx}px, ${my + sy}px, 0)`;
+        if (bgParallaxRight) bgParallaxRight.style.transform = `translate3d(${-mx}px, ${my + sy}px, 0)`;
+      };
+      window.addEventListener("mousemove", (e) => {
+        mx = ((e.clientX / window.innerWidth) - 0.5) * -28;
+        my = ((e.clientY / window.innerHeight) - 0.5) * -20;
+        applyParallax();
+      }, { passive: true });
+      window.addEventListener("scroll", () => {
+        sy = Math.max(window.scrollY * -0.02, -45);
+        applyParallax();
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
